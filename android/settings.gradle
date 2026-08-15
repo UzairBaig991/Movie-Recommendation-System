@@ -1,0 +1,2 @@
+rootProject.name = 'CineMind'
+include ':app'

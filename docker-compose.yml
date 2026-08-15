@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  mongo:
+    image: mongo:6
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - MONGODB_URI=mongodb://mongo:27017/cinemind
+      - JWT_SECRET=change-me
+      - TMDB_API_KEY=your_tmdb_api_key_here
+    depends_on:
+      - mongo
+
+volumes:
+  mongo-data:
